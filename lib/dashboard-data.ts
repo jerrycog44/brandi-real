@@ -47,3 +47,57 @@ export const stats = [
   { label: 'Presentation views', value: '128', note: 'Last 7 days' },
   { label: 'Files delivered', value: '165', note: 'All time' },
 ]
+export type SectionKind = 'logos' | 'mockups' | 'favicons' | 'typography' | 'palette' | 'guidelines'
+
+export type WorkspaceFile = {
+  id: string
+  name: string
+  format: string
+  size: string
+}
+
+export type ProjectSection = {
+  id: string
+  name: string
+  kind: SectionKind
+  files: WorkspaceFile[]
+}
+
+export const workspaceSections: ProjectSection[] = [
+  {
+    id: 'logos',
+    name: 'Logos',
+    kind: 'logos',
+    files: [
+      { id: 'l1', name: 'primary-logo', format: 'SVG', size: '24 KB' },
+      { id: 'l2', name: 'logo-stacked', format: 'SVG', size: '31 KB' },
+      { id: 'l3', name: 'logo-mono', format: 'PNG', size: '180 KB' },
+    ],
+  },
+  {
+    id: 'mockups',
+    name: 'Mockups',
+    kind: 'mockups',
+    files: [
+      { id: 'm1', name: 'packaging-front', format: 'JPG', size: '2.4 MB' },
+      { id: 'm2', name: 'storefront-sign', format: 'PNG', size: '3.1 MB' },
+    ],
+  },
+  {
+    id: 'favicons',
+    name: 'Favicons',
+    kind: 'favicons',
+    files: [
+      { id: 'f1', name: 'favicon', format: 'ICO', size: '12 KB' },
+      { id: 'f2', name: 'app-icon-512', format: 'PNG', size: '46 KB' },
+    ],
+  },
+  {
+    id: 'typography',
+    name: 'Typography',
+    kind: 'typography',
+    files: [{ id: 't1', name: 'headline-font', format: 'OTF', size: '210 KB' }],
+  },
+  { id: 'palette', name: 'Colour palette', kind: 'palette', files: [{ id: 'c1', name: 'brand-colours', format: 'ASE', size: '4 KB' }] },
+  { id: 'guidelines', name: 'Brand guidelines', kind: 'guidelines', files: [] },
+]

@@ -122,6 +122,7 @@ export default function LoginPage() {
 
         <button
           type="submit"
+          disabled={busy}
           className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
         >
           Sign in

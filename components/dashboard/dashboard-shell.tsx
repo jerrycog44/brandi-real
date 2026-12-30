@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { Activity, Bell, Folder, LayoutDashboard, Menu, Plus, Presentation, Search, Settings, Users, X } from 'lucide-react'
 import { Logo, MonoLabel } from '@/components/site/primitives'
 import { cn } from '@/lib/utils'
+import { AccountMenu } from '@/components/dashboard/account-menu'
 
 // Pages other than Overview are not built yet, so they use "#" for now.
 const nav = [
@@ -59,15 +60,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 px-1">
-          <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-signal to-flare text-sm font-semibold text-primary-foreground">
-            B
-          </span>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-medium">Bright Osimen</p>
-            <p className="truncate text-xs text-muted-foreground">Free plan</p>
-          </div>
-        </div>
+<AccountMenu />
       </div>
     </div>
   )

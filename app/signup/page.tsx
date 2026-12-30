@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
+import { useRouter } from 'next/navigation'
+import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 import { ArrowUpRight, Eye, EyeOff } from 'lucide-react'
 import { AuthShell } from '@/components/auth/auth-shell'
@@ -69,17 +71,58 @@ export default function SignupPage() {
   const [confirm, setConfirm] = useState('')
   const [show, setShow] = useState(false)
   const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  const router = useRouter()
 
   const score = password ? strength(password) : 0
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    setMessage('')
+
     if (password !== confirm) {
       setMessage('The two passwords do not match.')
       return
     }
-    // TODO: connect to the real sign-up once the backend is ready
-    setMessage('Sign-up is not connected yet. The backend will plug in here.')
+
+    if (password.length < 8) {
+      setMessage('Please use a password with at least 8 characters.')
+      return
+    }
+
+    setBusy(true)
+    const form = new FormData(event.currentTarget)
+    const fullName = String(form.get('name') ?? '').trim()
+    const studioName = String(form.get('studio') ?? '').trim()
+    const email = String(form.get('email') ?? '').trim()
+    const supabase = createClient()
+
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        data: {
+          full_name: fullName,
+          studio_name: studioName,
+        },
+      },
+    })
+
+    if (error) {
+      setMessage(error.message)
+      setBusy(false)
+      return
+    }
+
+    if (data.session) {
+      router.replace('/dashboard')
+      router.refresh()
+      return
+    }
+
+    setMessage('Account created. Check your email to confirm your address, then sign in.')
+    setBusy(false)
   }
 
   return (

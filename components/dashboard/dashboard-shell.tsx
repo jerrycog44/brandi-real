@@ -12,7 +12,7 @@ const nav = [
   { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
   { label: 'Projects', href: '#', icon: Folder },
   { label: 'Presentations', href: '#', icon: Presentation },
-  { label: 'Clients', href: '#', icon: Users },
+  { label: 'Clients', href: '/dashboard/clients', icon: Users },
   { label: 'Analytics', href: '#', icon: Activity },
   { label: 'Settings', href: '#', icon: Settings },
 ]

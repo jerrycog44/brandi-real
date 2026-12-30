@@ -5,6 +5,7 @@ import { DashboardShell } from '@/components/dashboard/dashboard-shell'
 import { MonoLabel } from '@/components/site/primitives'
 import { activity, projects, stats, type ActivityKind, type Project, type ProjectStatus } from '@/lib/dashboard-data'
 import { cn } from '@/lib/utils'
+import Link from 'next/link'
 
 export const metadata: Metadata = { title: 'Dashboard — Brandi-real' }
 
@@ -32,7 +33,8 @@ const activityIcon: Record<ActivityKind, typeof Eye> = {
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article
+    <Link
+      href={`/dashboard/projects/${project.id}`}
       className="intro group relative flex flex-col gap-5 overflow-hidden rounded-2xl border border-border bg-card/70 p-5 backdrop-blur transition-all hover:-translate-y-1 hover:border-line"
       style={stagger(index + 4)}
     >
@@ -53,10 +55,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </span>
       </div>
 
-      <div>
-        <div className="h-1 overflow-hidden rounded-full bg-line">
-          <div className={cn('h-full rounded-full', accentBar[project.accent])} style={{ width: `${project.progress}%` }} />
-        </div>
+      <div className="h-1 overflow-hidden rounded-full bg-line">
+        <div className={cn('h-full rounded-full', accentBar[project.accent])} style={{ width: `${project.progress}%` }} />
       </div>
 
       <div className="flex items-center justify-between">
@@ -68,7 +68,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         aria-hidden
         className="absolute right-5 bottom-5 size-4 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
       />
-    </article>
+    </Link>
   )
 }
 

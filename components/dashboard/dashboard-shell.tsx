@@ -14,7 +14,7 @@ const nav = [
   { label: 'Presentations', href: '#', icon: Presentation },
   { label: 'Clients', href: '/dashboard/clients', icon: Users },
   { label: 'Analytics', href: '#', icon: Activity },
-  { label: 'Settings', href: '#', icon: Settings },
+  { label: 'Settings', href: '/dashboard/settings', icon: Settings },
 ]
 
 function Sidebar({ onNavigate }: { onNavigate?: () => void }) {

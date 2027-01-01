@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
+import { useRouter } from 'next/navigation'
+import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 import { ArrowUpRight, Eye, EyeOff } from 'lucide-react'
 import { AuthShell } from '@/components/auth/auth-shell'
@@ -48,11 +50,29 @@ function Field({
 export default function LoginPage() {
   const [show, setShow] = useState(false)
   const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  const router = useRouter()
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    // TODO: connect to the real login once the backend is ready
-    setMessage('Login is not connected yet. The backend will plug in here.')
+    setMessage('')
+    setBusy(true)
+
+    const form = new FormData(event.currentTarget)
+    const email = String(form.get('email') ?? '').trim()
+    const password = String(form.get('password') ?? '')
+    const supabase = createClient()
+
+    const { error } = await supabase.auth.signInWithPassword({ email, password })
+
+    if (error) {
+      setMessage(error.message)
+      setBusy(false)
+      return
+    }
+
+    router.replace('/dashboard')
+    router.refresh()
   }
 
   return (
@@ -102,6 +122,7 @@ export default function LoginPage() {
 
         <button
           type="submit"
+          disabled={busy}
           className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
         >
           Sign in
